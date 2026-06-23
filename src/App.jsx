@@ -1,22 +1,47 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import ListaDesembarques from './components/ListaDesembarques'
 
 function App() {
-  const [desembarques, setDesembarques] = useState([
-    { "id": 1,  "especie": "Jurel",     "embarcacion": "Don Lorenzo",   "fecha": "2026-06-15", "kilos": 12450, "estado": "procesado" },
-    { "id": 2,  "especie": "Merluza",   "embarcacion": "Mar de Chile",  "fecha": "2026-06-15", "kilos": 8300,  "estado": "pendiente" },
-    { "id": 3,  "especie": "Sardina",   "embarcacion": "Estrella Sur",  "fecha": "2026-06-16", "kilos": 21500, "estado": "procesado" },
-    { "id": 4,  "especie": "Anchoveta", "embarcacion": "Pelícano II",   "fecha": "2026-06-16", "kilos": 17800, "estado": "rechazado" },
-    { "id": 5,  "especie": "Reineta",   "embarcacion": "Don Lorenzo",   "fecha": "2026-06-16", "kilos": 4600,  "estado": "pendiente" },
-    { "id": 6,  "especie": "Jurel",     "embarcacion": "Caleta Norte",  "fecha": "2026-06-17", "kilos": 15200, "estado": "procesado" },
-    { "id": 7,  "especie": "Merluza",   "embarcacion": "Mar de Chile",  "fecha": "2026-06-17", "kilos": 9100,  "estado": "pendiente" },
-    { "id": 8,  "especie": "Sardina",   "embarcacion": "Estrella Sur",  "fecha": "2026-06-17", "kilos": 19850, "estado": "procesado" },
-    { "id": 9,  "especie": "Anchoveta", "embarcacion": "Pelícano II",   "fecha": "2026-06-18", "kilos": 16400, "estado": "rechazado" },
-    { "id": 10, "especie": "Reineta",   "embarcacion": "Caleta Norte",  "fecha": "2026-06-18", "kilos": 5200,  "estado": "procesado" },
-    { "id": 11, "especie": "Jurel",     "embarcacion": "Don Lorenzo",   "fecha": "2026-06-18", "kilos": 13750, "estado": "pendiente" },
-    { "id": 12, "especie": "Merluza",   "embarcacion": "Mar de Chile",  "fecha": "2026-06-19", "kilos": 7600,  "estado": "rechazado" }  
-  ]);
+  const [desembarques, setDesembarques] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(null);
+  const [busqueda, setBusqueda] = useState('');
+  const [filtroEstado, setFiltroEstado] = useState('');
+
+  useEffect(() => {
+    const obtenerDesembarques = async () => {
+      try {
+        const url = import.meta.env.VITE_API_URL || 'http://localhost:3001/desembarques'; 
+        
+        const respuesta = await fetch(url);
+        
+        if (!respuesta.ok) {
+          throw new Error('No se pudo conectar con el servicio de datos de la pesquera.');
+        }
+        
+        const datosEnJson = await respuesta.json();
+        setDesembarques(datosEnJson);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    obtenerDesembarques();
+  }, []);
+
+
+  const datosFiltrados = desembarques.filter((lote) => {
+    const coincideBusqueda = 
+      lote.especie.toLowerCase().includes(busqueda.toLowerCase()) ||
+      lote.embarcacion.toLowerCase().includes(busqueda.toLowerCase());
+
+    const coincideEstado = filtroEstado === '' || lote.estado === filtroEstado;
+
+    return coincideBusqueda && coincideEstado;
+  });
 
   return (
     <div className="container">
@@ -27,8 +52,38 @@ function App() {
 
       <main>
         <div className="card">
-          <h3>Lotes Registrados</h3>
-          <ListaDesembarques datos={desembarques} />
+          {cargando && <p className="mensaje cargando"> Cargando registros de desembarque...</p>}
+          
+          {error && <p className="mensaje error">❌ Error: {error}. Asegúrate de que json-server esté corriendo en el puerto 3001.</p>}
+ 
+          {!cargando && !error && (
+            <>
+              <div className="filtros-contenedor">
+                <input 
+                  type="text" 
+                  placeholder="Buscar por especie o embarcación..." 
+                  value={busqueda}
+                  onChange={(e) => setBusqueda(e.target.value)}
+                  className="input-busqueda"
+                />
+                
+                <select 
+                  value={filtroEstado} 
+                  onChange={(e) => setFiltroEstado(e.target.value)}
+                  className="select-filtro"
+                >
+                  <option value="">Todos los estados</option>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="procesado">Procesado</option>
+                  <option value="rechazado">Rechazado</option>
+                </select>
+              </div>
+
+              <h3>Lotes Registrados en Sistema ({datosFiltrados.length})</h3>
+              
+              <ListaDesembarques datos={datosFiltrados} />
+            </>
+          )}
         </div>
       </main>
     </div>
@@ -36,4 +91,3 @@ function App() {
 }
 
 export default App
-
