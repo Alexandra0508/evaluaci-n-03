@@ -48,13 +48,13 @@ header p {
 }
 
 .card {
+  
   background: var(--card-bg);
   padding: 25px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgb(255, 255, 255);
 }
 
-/* Contenedor de Filtros */
 .filtros-contenedor {
   display: flex;
   gap: 15px;
@@ -85,7 +85,6 @@ header p {
   outline: none;
 }
 
-/* Mensajes de Alerta */
 .mensaje {
   padding: 15px;
   border-radius: 6px;
@@ -105,7 +104,7 @@ header p {
   text-align: center;
 }
 
-/* Correcciones finales para asegurar el orden de la tabla */
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -124,7 +123,6 @@ th {
   font-weight: bold;
 }
 
-/* Forzar los colores de los estados en mayúsculas o minúsculas */
 .estado-procesado, [class*="PROCESADO"] {
   background-color: #c6f6d5 !important;
   color: #22543d !important;
@@ -150,11 +148,10 @@ th {
 }
 
 .fila-prioritaria {
-  background-color: #f0f7ff !important; /* Un fondo azul muy suave */
+  background-color: #f0f7ff !important; 
   border-left: 4px solid var(--secondary);
 }
 
-/* Estilo para el botón cuando está activo */
 .btn-prioridad.activo {
   background-color: #e2e8f0;
   color: #1a365d;

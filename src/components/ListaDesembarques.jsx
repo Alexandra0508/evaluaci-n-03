@@ -1,5 +1,6 @@
 import React from 'react';
 import FilaDesembarque from './FilaDesembarque';
+import PropTypes from 'prop-types';
 
 function ListaDesembarques({ datos, prioritarios, onTogglePrioridad }) {
   return (
@@ -31,5 +32,9 @@ function ListaDesembarques({ datos, prioritarios, onTogglePrioridad }) {
     </div>
   );
 }
-
+ListaDesembarques.propTypes = {
+  datos: PropTypes.array.isRequired,
+  prioritarios: PropTypes.array.isRequired,
+  onTogglePrioridad: PropTypes.func.isRequired,
+};
 export default ListaDesembarques;

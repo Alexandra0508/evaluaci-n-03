@@ -46,10 +46,8 @@ function App() {
 
   const togglePrioridad = (id) => {
   if (prioritarios.includes(id)) {
-    // Si ya era prioritario, lo quita de la lista
     setPrioritarios(prioritarios.filter(pId => pId !== id));
   } else {
-    // Si no estaba, lo agrega a la lista
     setPrioritarios([...prioritarios, id]);
   }
 };
