@@ -1,8 +1,7 @@
 import React from 'react';
 import FilaDesembarque from './FilaDesembarque';
 
-
-function ListaDesembarques({ datos }) {
+function ListaDesembarques({ datos, prioritarios, onTogglePrioridad }) {
   return (
     <div className="tabla-contenedor">
       <table>
@@ -19,7 +18,13 @@ function ListaDesembarques({ datos }) {
         </thead>
         <tbody>
           {datos.map((lote) => (
-            <FilaDesembarque key={lote.id} lote={lote} />
+            <FilaDesembarque 
+              key={lote.id} 
+              lote={lote} 
+              // Le avisa a la fila si este lote en específico es prioritario o no
+              esPrioritario={prioritarios.includes(lote.id)}
+              onTogglePrioridad={onTogglePrioridad}
+            />
           ))}
         </tbody>
       </table>

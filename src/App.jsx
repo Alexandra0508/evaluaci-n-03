@@ -8,6 +8,7 @@ function App() {
   const [error, setError] = useState(null);
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('');
+  const [prioritarios, setPrioritarios] = useState([]);
 
   useEffect(() => {
     const obtenerDesembarques = async () => {
@@ -42,6 +43,16 @@ function App() {
 
     return coincideBusqueda && coincideEstado;
   });
+
+  const togglePrioridad = (id) => {
+  if (prioritarios.includes(id)) {
+    // Si ya era prioritario, lo quita de la lista
+    setPrioritarios(prioritarios.filter(pId => pId !== id));
+  } else {
+    // Si no estaba, lo agrega a la lista
+    setPrioritarios([...prioritarios, id]);
+  }
+};
 
   return (
     <div className="container">
@@ -81,7 +92,11 @@ function App() {
 
               <h3>Lotes Registrados en Sistema ({datosFiltrados.length})</h3>
               
-              <ListaDesembarques datos={datosFiltrados} />
+              <ListaDesembarques 
+              datos={datosFiltrados} 
+              prioritarios={prioritarios} 
+              onTogglePrioridad={togglePrioridad} 
+              />
             </>
           )}
         </div>
